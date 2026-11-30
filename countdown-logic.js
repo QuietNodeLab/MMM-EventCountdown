@@ -145,6 +145,21 @@
       items.push({ name: String(e.name), color: e.color ? String(e.color) : null, start, end, kind: "event" });
     });
 
+    if(data.birthdays != null && !Array.isArray(data.birthdays)) throw new Error("birthdays must be an array");
+    (data.birthdays || []).forEach((person,i) => {
+      if(!person || !person.name) throw new Error("birthday #"+(i+1)+" needs a name");
+      const match=/^(?:(\d{4})-)?(\d{2})-(\d{2})$/.exec(String(person.date));
+      if(!match) throw new Error("birthday date must use MM-DD or YYYY-MM-DD");
+      const birthYear=match[1] ? Number(match[1]) : null;
+      if(birthYear !== null && birthYear < 100) throw new Error("birthday year must be at least 0100");
+      const month=Number(match[2]),day=Number(match[3]);
+      ts(ymd(birthYear === null ? 2024 : birthYear,month,day));
+      const occurrence=y => ymd(y,month,month===2 && day===29 && new Date(Date.UTC(y,2,0)).getUTCDate()===28 ? 28 : day);
+      let year=todayYear,date=occurrence(year);
+      if(date<today) date=occurrence(++year);
+      items.push({name:String(person.name),start:date,end:date,kind:"birthday",color:person.color ? String(person.color):null,
+        age:birthYear !== null && year>birthYear ? year-birthYear:null});
+    });
     const out = items.map((it) => {
       const daysUntil = Math.max(0, diffDays(today, it.start));
       const ranged = it.end !== it.start;

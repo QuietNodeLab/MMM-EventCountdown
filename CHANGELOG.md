@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+Annual birthdays with optional birth year/age, leap-day recurrence, simultaneous birthday celebrations, scoped animated confetti and safer polling lifecycle.
+
 ## 0.1.0 — prepared for publication
 
 - Standalone MagicMirror event and holiday countdown cards.

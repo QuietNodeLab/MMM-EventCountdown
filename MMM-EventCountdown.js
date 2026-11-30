@@ -13,6 +13,8 @@ Module.register("MMM-EventCountdown", {
     preview: false, // true = always show a sample card, to check how it looks
     timezone: null, // null follows the display browser; otherwise an IANA timezone
     showEmoji: true,
+    confetti: true,
+    celebrationTitle: "Happy Birthday",
     debugDate: null // e.g. "2026-11-25": pretend it is that day
   },
 
@@ -25,6 +27,8 @@ Module.register("MMM-EventCountdown", {
   },
 
   start() {
+    this.suspend();
+    this.config.refreshInterval = Math.max(60000, Number(this.config.refreshInterval) || 600000);
     this.countData = null;
     this.errorText = null;
     this.lastRaw = null;
@@ -43,8 +47,9 @@ Module.register("MMM-EventCountdown", {
   },
 
   suspend() {
-    clearInterval(this.refreshTimer);
-    clearInterval(this.dayTimer);
+    if(this.refreshTimer != null) clearInterval(this.refreshTimer);
+    if(this.dayTimer != null) clearInterval(this.dayTimer);
+    this.refreshTimer = this.dayTimer = null;
   },
 
   resume() { this.start(); },
@@ -115,6 +120,7 @@ Module.register("MMM-EventCountdown", {
 
   // Display-only icons for holidays and events.
   emojiFor(item) {
+    if (item.kind === "birthday") return "🎂";
     const n = String(item.name || "").toLowerCase();
     if (n.includes("halloween")) return "🎃";
     if (n.includes("thanksgiving")) return "🦃";
@@ -171,7 +177,26 @@ Module.register("MMM-EventCountdown", {
       return wrapper;
     }
 
-    items.slice(0, this.config.maxShown).forEach((it) => {
+    const birthdays = items.filter(it => it.kind === "birthday" && it.daysUntil === 0);
+    if(birthdays.length) {
+      const celebration = this.el("div","cd-celebration");
+      celebration.appendChild(this.el("div","cd-celebration-title",this.config.celebrationTitle));
+      birthdays.forEach(it => celebration.appendChild(this.el("div","cd-celebration-person",
+        "🎂 " + it.name + (it.age ? " · " + it.age : ""))));
+      if(this.config.confetti) {
+        const layer=this.el("div","cd-confetti");
+        for(let i=0;i<20;i++) {
+          const piece=this.el("span","cd-confetti-piece");
+          piece.style.left=(i*5)+"%";
+          piece.style.animationDelay=(-(i%7))+"s";
+          piece.style.background=["#ffb74d","#b388ff","#4fc3f7","#81c784"][i%4];
+          layer.appendChild(piece);
+        }
+        celebration.appendChild(layer);
+      }
+      card.appendChild(celebration);
+    }
+    items.slice(0, Math.max(0,Math.floor(Number(this.config.maxShown)||0))).forEach((it) => {
       const parts = this.whenParts(it);
       const row = this.el("div", "cd-row" + (it.status === "upcoming" ? "" : " cd-now"));
 

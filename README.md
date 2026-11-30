@@ -130,3 +130,13 @@ synthetic fixtures. It does not bundle MagicMirror source, third-party module
 patches, remote service data, or a source project's Git history. The holiday
 calculations use calendar arithmetic; screenshots use invented events and the
 system's own emoji rendering.
+
+## 0.2.0 update
+
+Add a `birthdays` array to the existing countdown JSON. Dates use `MM-DD` or `YYYY-MM-DD`; an optional year enables age calculation. February 29 recurs on February 28 in non-leap years. All birthdays occurring today appear together in an integrated celebration; `maxShown` continues to limit the countdown rows. Use `celebrationTitle` (default `"Happy Birthday"`) and `confetti` (default `true`) to customize it. Confetti respects reduced-motion preferences. Titles, independent data files, timezone selection, holiday/range behavior and `showEmoji` remain configurable. File refresh intervals have a one-minute minimum.
+
+```json
+{"birthdays": [{"name": "Sample A", "date": "2000-01-08"}, {"name": "Sample B", "date": "01-08"}]}
+```
+
+This integration requires no separate birthday module or private data module.

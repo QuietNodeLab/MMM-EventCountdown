@@ -92,3 +92,11 @@
   .MMM-EventCountdown .cd-word { font-size: 19px !important; }
   .MMM-EventCountdown .cd-name { font-size: 17px; }
 }
+
+.MMM-EventCountdown .cd-celebration { position:relative; overflow:hidden; border-radius:12px; padding:12px; background:#342c50; text-align:center; }
+.MMM-EventCountdown .cd-celebration-title { font-size:20px; color:#ffd580; }
+.MMM-EventCountdown .cd-celebration-person { position:relative; z-index:1; overflow-wrap:anywhere; }
+.MMM-EventCountdown .cd-confetti { position:absolute; inset:0; pointer-events:none; }
+.MMM-EventCountdown .cd-confetti-piece { position:absolute; top:-10px; width:5px; height:8px; animation:cd-confetti-fall 5s linear infinite; }
+@keyframes cd-confetti-fall { to { transform:translateY(220px) rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .MMM-EventCountdown .cd-confetti-piece { animation:none; } }

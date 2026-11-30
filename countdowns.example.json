@@ -1,7 +1,29 @@
 {
-  "holidays": ["halloween", "thanksgiving"],
+  "holidays": [
+    "halloween",
+    "thanksgiving"
+  ],
   "events": [
-    {"name": "Sample trip", "start": "2030-06-01", "end": "2030-06-03", "color": "#4FC3F7"},
-    {"name": "Community picnic", "date": "2030-07-12", "color": "#81C784"}
+    {
+      "name": "Sample trip",
+      "start": "2030-06-01",
+      "end": "2030-06-03",
+      "color": "#4FC3F7"
+    },
+    {
+      "name": "Community picnic",
+      "date": "2030-07-12",
+      "color": "#81C784"
+    }
+  ],
+  "birthdays": [
+    {
+      "name": "Sample A",
+      "date": "2000-01-08"
+    },
+    {
+      "name": "Sample B",
+      "date": "01-08"
+    }
   ]
 }
